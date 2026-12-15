@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b66">
+<meta name="description" content="Suhail's English Academy - Hindi ke saath English seekhein">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Suhail's English Academy</title>
+<style>
+:root{--blue:#123b66;--light:#eef5fb;--ink:#172536;--muted:#5d6b7a;--green:#16734a}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--blue);color:white;padding:25px 18px 22px;border-radius:0 0 22px 22px}
+header h1{font-size:23px;margin:0 0 7px}header p{margin:0;color:#dce9f7;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 16px}
+button{border:0;border-radius:12px;padding:12px;background:#e1ebf5;color:var(--blue);font-weight:700;font-size:14px}
+button.active,.primary{background:var(--blue);color:white}
+.panel,.lesson,.phrase{background:white;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 9px #15283c0d}
+h2{font-size:19px;margin:4px 0 12px}h3{font-size:16px;margin:4px 0 8px}
+p{line-height:1.5}.muted{color:var(--muted);font-size:13px}
+.en{font-weight:700;color:var(--blue);font-size:17px}.hi{color:#39495a;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{width:100%;border:1px solid #cbd6e2;border-radius:11px;padding:12px;font:inherit;margin:7px 0;min-height:90px;resize:vertical}
+.result{background:var(--light);padding:12px;border-radius:12px;margin-top:10px;line-height:1.5}
+a{color:var(--blue);font-weight:700}.hidden{display:none}.pill{display:inline-block;background:#e6f4ed;color:var(--green);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.tabs button{padding:10px 5px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><h1>📘 Suhail's English Academy</h1><p>English बोलना • लिखना • समझना — आसान Hindi के साथ</p></header>
+<main>
+<div class="tabs">
+<button class="active" onclick="showTab('home',this)">Home</button>
+<button onclick="showTab('lessons',this)">Lessons</button>
+<button onclick="showTab('practice',this)">Practice</button>
+</div>
+<section id="home" class="panel">
+<span class="pill">आपका English learning app</span><h2>Welcome, Suhail!</h2>
+<p>रोज़ 15 मिनट अभ्यास करो। गलती होना सीखने का हिस्सा है। धीरे-धीरे English बोलने का confidence बढ़ेगा।</p>
+<div class="grid">
+<div class="lesson"><h3>📖 Daily lesson</h3><p class="muted">रोज़मर्रा के English sentences</p></div>
+<div class="lesson"><h3>🗣️ Speaking</h3><p class="muted">छोटे सवालों के जवाब बोलकर दो</p></div>
+<div class="lesson"><h3>✍️ Writing</h3><p class="muted">अपने English sentences लिखो</p></div>
+<div class="lesson"><h3>🏭 Workplace</h3><p class="muted">Site और office की English</p></div>
+</div>
+<button class="primary" style="width:100%" onclick="showTab('lessons',document.querySelectorAll('.tabs button')[1])">आज का lesson शुरू करें</button>
+</section>
+<section id="lessons" class="hidden"><h2>Lesson 1 — Daily English</h2>
+<div class="phrase"><div class="en">My name is Suhail.</div><div class="hi">मेरा नाम सुहैल है।</div></div>
+<div class="phrase"><div class="en">I work at CR3.</div><div class="hi">मैं CR3 में काम करता हूँ।</div></div>
+<div class="phrase"><div class="en">I am going to the site.</div><div class="hi">मैं साइट पर जा रहा हूँ।</div></div>
+<div class="phrase"><div class="en">Please check this.</div><div class="hi">कृपया इसे चेक करें।</div></div>
+<div class="phrase"><div class="en">I don't understand.</div><div class="hi">मुझे समझ नहीं आया।</div></div>
+<h3>Workplace English</h3>
+<div class="phrase"><div class="en">The work is in progress.</div><div class="hi">काम चल रहा है।</div></div>
+<div class="phrase"><div class="en">Please share the documents.</div><div class="hi">कृपया दस्तावेज़ साझा करें।</div></div>
+<div class="phrase"><div class="en">I have already informed him.</div><div class="hi">मैंने उसे पहले ही बता दिया है।</div></div>
+</section>
+<section id="practice" class="hidden"><h2>Practice — अपना जवाब लिखो</h2>
+<p>Hindi sentence को English में लिखने की कोशिश करो:</p><div class="phrase"><b>मैं आज साइट पर नहीं जा सकता।</b></div>
+<textarea id="answer" placeholder="Write your English answer here..."></textarea>
+<button class="primary" onclick="checkAnswer()">Check answer</button><div id="feedback" class="result hidden"></div>
+<hr style="border:0;border-top:1px solid #e5ebf1;margin:18px 0">
+<h3>मेरे साथ normal English conversation</h3><p class="muted">ChatGPT खोलकर English conversation शुरू कर सकते हो।</p>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener"><button class="primary">🗣️ ChatGPT पर बात करें</button></a>
+</section>
+<footer>हर दिन थोड़ा अभ्यास करें। You can do it!</footer>
+</main>
+<script>
+function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function checkAnswer(){let v=document.getElementById('answer').value.trim();let f=document.getElementById('feedback');f.classList.remove('hidden');if(!v){f.textContent='पहले अपना जवाब लिखो।';return}f.innerHTML='<b>एक सही जवाब:</b><br>I cannot go to the site today.<br><span class="muted">तुम्हारा जवाब: '+escapeHtml(v)+'</span><br><br>अच्छी कोशिश! रोज़ practice करते रहो।'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
